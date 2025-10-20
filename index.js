@@ -12,6 +12,7 @@ const storage = multer.memoryStorage();
 const upload = multer({ storage: storage })
 
 app.post("/upload", upload.single('arquivo'), apiController.upload);
+app.get("/superusers", apiController.superUsers);
 
 app.listen(PORT, () => {
   console.log("Servidor rodando!");
