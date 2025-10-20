@@ -50,6 +50,18 @@ const apiController = {
     teamInsights.execution_time_ms = final - inicio > 0 ? final - inicio : 1;
 
     res.status(200).json(teamInsights)
+  },
+
+  activeUsersPerDay: async (req, res) => {
+    const inicio = new Date().getMilliseconds();
+
+    const activeUsersPerDay = await apiModel.activeUsersPerDay(+req.params.min);
+
+    const final = new Date().getMilliseconds();
+
+    activeUsersPerDay.execution_time_ms = final - inicio > 0 ? final - inicio : 1;
+
+    res.status(200).json(activeUsersPerDay);
   }
 }
 

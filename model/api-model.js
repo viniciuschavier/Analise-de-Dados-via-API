@@ -129,6 +129,38 @@ const apiModel = {
       "execution_time_ms": null,
       "teams": result
     }
+  },
+
+  activeUsersPerDay: async (param) => {
+    try {
+      const dates = {};
+
+      for (const user of conteudo) {
+        for (const logs of user.logs) {
+          if (!(logs.date in dates)) {
+            dates[logs.date] = {
+              "date": logs.date,
+              "total": 0
+            }
+          }
+          if (logs.action === "login") dates[logs.date].total++
+        }
+      }
+      let result = Object.values(dates)
+
+      if (param && typeof param === "number") {
+        result = result.filter((date) => date.total >= param);
+      }
+
+      return {
+        "timestamp": new Date(),
+        "execution_time_ms": null,
+        "logins": result
+      }
+
+    } catch (error) {
+      return { "error": error.message };
+    }
   }
 }
 
