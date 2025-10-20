@@ -32,6 +32,59 @@ const apiModel = {
     } catch (error) {
       return { "error": error.message };
     }
+  },
+
+  topCountries: async () => {
+    try {
+      const superUsers = await GetSuperUsers();
+
+      const countryCounts = {};
+
+      superUsers.forEach(user => {
+        const country = user.country
+        if (country in countryCounts) {
+          countryCounts[country]++;
+        } else {
+          countryCounts[country] = 1;
+        }
+      });
+      const sortedCountries = Object.entries(countryCounts).sort((a, b) => b[1] - a[1]).map(([country, total]) => ({
+        country,
+        total
+      }));
+
+      const result = [];
+      let i = 0;
+
+      while (i < sortedCountries.length) {
+        const total = sortedCountries[i].total;
+
+        if (result.length < 4) {
+          result.push(sortedCountries[i]);
+
+        } else if (total === sortedCountries[i++].total) {
+          const countries = sortedCountries.filter((countries) => countries.total === total).map(item => item.country).join(', ')
+
+          result.push({
+            country: countries,
+            total: total
+          });
+          break;
+        } else {
+          result.push(sortedCountries[i]);
+          break;
+        }
+        i++
+      }
+
+      return {
+        "timestamp": new Date(),
+        "execution_time_ms": null,
+        "countries": result
+      }
+    } catch (error) {
+      return { "error": error.message };
+    }
   }
 }
 

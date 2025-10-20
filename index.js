@@ -13,6 +13,7 @@ const upload = multer({ storage: storage })
 
 app.post("/upload", upload.single('arquivo'), apiController.upload);
 app.get("/superusers", apiController.superUsers);
+app.get("/top-countries", apiController.topCountries);
 
 app.listen(PORT, () => {
   console.log("Servidor rodando!");

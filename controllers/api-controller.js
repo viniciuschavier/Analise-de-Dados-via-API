@@ -23,6 +23,21 @@ const apiController = {
 
     superUsers.execution_time_ms = final - inicio > 0 ? final - inicio : 1;
     res.status(200).json(superUsers);
+  },
+
+  topCountries: async (req, res) => {
+    const inicio = new Date().getMilliseconds();
+
+    const topCountries = await apiModel.topCountries();
+
+    if (topCountries.error) {
+      res.status(400).json(topCountries);
+    }
+    const final = new Date().getMilliseconds();
+
+    topCountries.execution_time_ms = final - inicio > 0 ? final - inicio : 1;
+
+    res.status(200).json(topCountries)
   }
 }
 
