@@ -38,6 +38,18 @@ const apiController = {
     topCountries.execution_time_ms = final - inicio > 0 ? final - inicio : 1;
 
     res.status(200).json(topCountries)
+  },
+
+  teamInsights: async (req, res) => {
+    const inicio = new Date().getMilliseconds();
+
+    const teamInsights = await apiModel.teamInsights();
+
+    const final = new Date().getMilliseconds();
+
+    teamInsights.execution_time_ms = final - inicio > 0 ? final - inicio : 1;
+
+    res.status(200).json(teamInsights)
   }
 }
 

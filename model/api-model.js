@@ -85,6 +85,50 @@ const apiModel = {
     } catch (error) {
       return { "error": error.message };
     }
+  },
+
+  teamInsights: async () => {
+    const times = {};
+
+    for (const user of conteudo) {
+      const teamName = user.team.name;
+
+      if (!(teamName in times)) {
+        times[teamName] = {
+          team: teamName,
+          total_members: 0,
+          leaders: 0,
+          completed_projects: 0,
+          active_percentage: 0
+        };
+      }
+
+      times[teamName].total_members++;
+      if (user.team.leader) {
+        times[teamName].leaders++;
+      }
+
+      const completedCount = user.team.projects.filter(p => p.completed).length;
+      times[teamName].completed_projects += completedCount;
+
+      if (user.active) {
+        times[teamName].active_count = (times[teamName].active_count || 0) + 1;
+      }
+    }
+
+    for (const team of Object.values(times)) {
+      const ativos = team.active_count || 0;
+      team.active_percentage = parseFloat(((ativos / team.total_members) * 100).toFixed(1));
+      delete team.active_count;
+    }
+
+    const result = Object.values(times)
+
+    return {
+      "timestamp": new Date(),
+      "execution_time_ms": null,
+      "teams": result
+    }
   }
 }
 
